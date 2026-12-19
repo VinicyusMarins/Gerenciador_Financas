@@ -1,7 +1,7 @@
 import sqlite3
-import os
 
 banco = "./data/database.db"
+create_bd = "./schemas/createDB.sql"
 
 def execDB(cmd):
     conn = sqlite3.connect(banco)
@@ -14,18 +14,23 @@ def execDB(cmd):
 
 def initDatabase(): # verifica se o banco existe e cria caso não exista
     try:
-        open(banco)
+        open(banco, r)
     except:
         print("[ERRO] Arquivo não encontrado!")
-        os.system("mkdir data")
         
         open(banco, "x")
         print("[INFO] Arquivo .db Criado!")
 
         createTables()
-        #print("[INFO] Banco de dados construidos!")
+        print("[INFO] Banco de dados construidos!")
 
 def createTables(): 
-    pass
+    with open(create_bd, "r", encoding="utf-8") as sql:
+        comandos_sql = sql.read()
 
-# initDatabase()
+    conn = sqlite3.connect(banco)
+    conn.executescript(comandos_sql)
+    conn.commit()
+    conn.close()
+
+initDatabase()
