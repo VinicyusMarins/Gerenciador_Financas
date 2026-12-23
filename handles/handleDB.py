@@ -32,5 +32,3 @@ def createTables():
     conn.executescript(comandos_sql)
     conn.commit()
     conn.close()
-
-initDatabase()

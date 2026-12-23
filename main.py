@@ -1,1 +1,5 @@
-print("Olá mundo")
+from handles.handleDB import *
+
+initDatabase()
+
+
