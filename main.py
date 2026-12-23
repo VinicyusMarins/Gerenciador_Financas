@@ -4,22 +4,24 @@ from interface import home
 from services.util import *
 
 initDatabase()
+historico = ["home"]
 
-while True:
-    limpar()
-    home()
-    opc = select_opc(1, 5)
-    
-    match(opc):
-        case 1:
-            pass
-        case 2:
-            pass
-        case 3:
-            pass
-        case 4:
-            pass
-        case 5:
-            limpar()
-            print("[INFO] Programa Encerrado!")
+TELAS = {
+    "home": home
+}
+
+def rodarApp():
+    while True:
+        limpar()
+        tela_atual = historico[-1]
+        
+        acao = TELAS[tela_atual]() 
+
+        if acao == "encerrar":
             break
+        elif acao == "voltar"
+        else:
+            historico.append(acao)
+
+if __name__ == "__main__":
+    rodarApp()
