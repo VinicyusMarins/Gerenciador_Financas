@@ -14,7 +14,7 @@ def execDB(cmd):
 
 def initDatabase(): # verifica se o banco existe e cria caso não exista
     try:
-        open(banco, r)
+        open(banco, "r")
     except:
         print("[ERRO] Arquivo não encontrado!")
         
