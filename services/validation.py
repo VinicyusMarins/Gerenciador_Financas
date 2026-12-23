@@ -18,3 +18,11 @@ def valid_input(s:str, tipo:type, negativo_vazio:bool): #Função geral de valid
                 result = entrada
                 break
     return result
+
+def select_opc(inicio: int, fim: int):
+    while True: # limitador do input para 1 a 5
+        opc = valid_input("Insira uma opção > ", int, False)
+        if inicio <= opc <= fim:
+            return opc
+        else:
+            print("[ERRO] Insira uma opção valida!")

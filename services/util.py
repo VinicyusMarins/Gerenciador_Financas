@@ -8,5 +8,3 @@ def pausar():
         continuar = input("\nDigite [ENTER] para continuar > ")
         if continuar.strip() == "" or continuar != "":
             break
-
-pausar()
