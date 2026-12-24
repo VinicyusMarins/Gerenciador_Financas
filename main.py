@@ -1,13 +1,14 @@
 from handles.handleDB import *
 from services.validation import *
-from interface import home
+from interface import *
 from services.util import *
 
 initDatabase()
 historico = ["home"]
 
 TELAS = {
-    "home": home
+    "home": home,
+    "menuCadastrar": menuCadastrar
 }
 
 def rodarApp():
@@ -19,7 +20,8 @@ def rodarApp():
 
         if acao == "encerrar":
             break
-        elif acao == "voltar"
+        elif acao == "voltar":
+            historico.pop(-1)
         else:
             historico.append(acao)
 

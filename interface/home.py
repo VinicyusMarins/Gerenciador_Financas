@@ -14,7 +14,7 @@ def home():
     if opc == 0:
         return "encerrar"
     elif opc == 1:
-        return "cadastrar"
+        return "menuCadastrar"
     elif opc == 2:
         return "visualizar"
     elif opc == 3:
