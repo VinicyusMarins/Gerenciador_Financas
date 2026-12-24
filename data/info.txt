@@ -1,0 +1,7 @@
+O sistema irá gerar o arquivo .db quando aberto pela primeira vez
+
+Ou criará um novo arquivo com banco zerado caso seja excluido
+
+recomendo cuidado quanto a exclusão desse arquivo por estar localmente na maquina
+
+Guarde os arquivos de backup no google drive por exemplo

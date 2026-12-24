@@ -3,12 +3,21 @@ import sqlite3
 banco = "./data/database.db"
 create_bd = "./schemas/createDB.sql"
 
-def execDB(cmd):
+def execComando(cmd):
     conn = sqlite3.connect(banco)
     cursor = conn.cursor()
 
     cursor.exec(cmd)
 
+    conn.commit()
+    conn.close()
+
+def execSQL(path:str, dados:dict):
+    with open(path, "r", encoding="utf-8") as sql:
+        comandos_sql = sql.read()
+
+    conn = sqlite3.connect(banco)
+    conn.execute(comandos_sql, dados)
     conn.commit()
     conn.close()
 

@@ -8,7 +8,8 @@ historico = ["home"]
 
 TELAS = {
     "home": home,
-    "menuCadastrar": menuCadastrar
+    "menuCadastrar": menuCadastrar,
+    "cartao": MenuCadastroCartao
 }
 
 def rodarApp():

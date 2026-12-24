@@ -1,0 +1,1 @@
+INSERT INTO cartao (nome, ultimos_digitos, validade) VALUES (:nome, :ultimos_digitos, :validade)
