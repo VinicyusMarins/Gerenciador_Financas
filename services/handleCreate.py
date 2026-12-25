@@ -1,0 +1,41 @@
+from services.__init__ import execSQL, valid_input, pausar
+
+def sql_path(nome_arquivo:str):
+    return f"./schemas/cadastros/{nome_arquivo}.sql"
+
+def cadastrarCartao():
+    dadosCartao = {
+        "nome": "",
+        "ultimos_digitos": "",
+        "validade": ""
+    }
+
+    for chave, valor in dadosCartao.items():
+        dadosCartao[chave] = valid_input(f"Insira o {chave} > ", str, False)
+
+    print(dadosCartao)
+
+    execSQL(sql_path("createCartao"), dadosCartao)
+
+def cadastrarCompra():
+    dadosCompra ={
+        "descricao":str(),
+        "valor":float(),
+        "parcelamento":int(),
+        "situacao": bool(),
+        "id_cartao": int(), #FK
+        "id_categoria":int(), #FK
+    }
+
+    for chave, valor in dadosCompra.items():
+        if chave == "situacao":
+            dadosCompra[chave] = False
+        else:
+            dadosCompra[chave] = valid_input(f"Insira o(a) {chave} > ", type(valor), False)
+
+    if dadosCompra["parcelamento"] == 1:
+        execSQL(sql_path("createCompra"), dadosCompra)
+    else:
+        # remover pausar()
+        print("[INFO] parcelamento das compras em desenvolvimento]")
+        pausar()

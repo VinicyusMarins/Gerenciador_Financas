@@ -1,5 +1,5 @@
 from services.util import menu, pausar
-from handles.handleCreate import cadastrarCartao
+from services.handleCreate import cadastrarCartao
 
 titulo = "Cadastrar Cartão"
 descrição = """
@@ -13,4 +13,4 @@ def MenuCadastroCartao():
     cadastrarCartao()
     pausar()
 
-    return "home"
+    return "inicio"

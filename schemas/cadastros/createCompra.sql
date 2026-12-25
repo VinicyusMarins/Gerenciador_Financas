@@ -1,0 +1,1 @@
+INSERT INTO compra(descricao, valor, parcelamento, situacao, id_cartao, id_categoria) VALUES (:descricao, :valor, :parcelamento, :situacao, :id_cartao, :id_categoria)

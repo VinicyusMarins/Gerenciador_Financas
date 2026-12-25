@@ -22,12 +22,12 @@ CREATE TABLE IF NOT EXISTS cartao (
 
 CREATE TABLE IF NOT EXISTS compra (
     id_compra INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_cartao INTEGER,
     id_categoria INTEGER NOT NULL,
+    id_cartao INTEGER NOT NULL,
     descricao TEXT NOT NULL,
     valor NUMERIC(10,2) NOT NULL,
     parcelamento INTEGER NOT NULL,
-    status INTEGER NOT NULL,
+    situacao BOOLEAN NOT NULL,
     FOREIGN KEY (id_cartao) REFERENCES cartao (id_cartao),
     FOREIGN KEY (id_categoria) REFERENCES categoria (id_categoria)
 );
