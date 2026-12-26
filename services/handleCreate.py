@@ -36,6 +36,22 @@ def cadastrarCompra():
     if dadosCompra["parcelamento"] == 1:
         execSQL(sql_path("createCompra"), dadosCompra)
     else:
+        dadosParcela = {
+            "id_compra": int(),
+            "id_mes": int(),
+            "situacao": bool(),
+            "valor_parcela": float(),
+            "n_parcela": int()
+        }
+
+        parcelas = []
+
+        #calculo da parcela
+        valor_parcela = dadosCompra["valor"] / dadosCompra["parcelamento"]
+        resto = dadosCompra["valor"] - (valor_parcela * dadosCompra["parcelamento"])
+
+        print(f"{resto} - {valor_parcela}\nPrimeira parcela: {valor_parcela+resto}")
+
         # remover pausar()
         print("[INFO] parcelamento das compras em desenvolvimento]")
         pausar()

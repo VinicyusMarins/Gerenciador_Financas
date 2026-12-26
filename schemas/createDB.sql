@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS parcela (
     id_parcela INTEGER PRIMARY KEY AUTOINCREMENT,
     id_compra INTEGER NOT NULL,
     id_mes INTEGER NOT NULL,
-    status INTEGER NOT NULL,
+    situacao BOOLEAN NOT NULL,
     valor_parcela NUMERIC(10,2) NOT NULL,
     n_parcela INTEGER NOT NULL,
     FOREIGN KEY (id_compra) REFERENCES compra (id_compra),
