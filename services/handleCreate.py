@@ -39,3 +39,18 @@ def cadastrarCompra():
         # remover pausar()
         print("[INFO] parcelamento das compras em desenvolvimento]")
         pausar()
+
+def cadastrarDespesa():
+    dadosDespesa = {
+        "id_despesa": int(),
+        "id_mes": int(),
+        "id_categoria": int(),
+        "descricao": str(),
+        "dt_inicio": str(),
+        "valor": float()
+    }
+
+    for chave, valor in dadosDespesa.items():
+        dadosDespesa[chave] = valid_input(f"Insira o(a) {chave} > ", type(valor), False)
+
+    execSQL(sql_path("createDespesa"), dadosDespesa)

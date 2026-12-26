@@ -10,7 +10,8 @@ TELAS = {
     "home": home,
     "menuCadastrar": menuCadastrar,
     "cartao": MenuCadastroCartao,
-    "compra": menuCadastroCompra
+    "compra": menuCadastroCompra,
+    "despesa_fixa": menuCadastroDespesa
 }
 
 def rodarApp():

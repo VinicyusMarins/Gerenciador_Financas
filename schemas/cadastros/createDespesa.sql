@@ -1,0 +1,1 @@
+INSERT INTO despesa_fixa(id_despesa, id_mes, id_categoria, descricao, dt_inicio, valor) VALUES (:id_despesa, :id_mes, :id_categoria, :descricao, :dt_inicio, :valor)
