@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS mes (
 CREATE TABLE IF NOT EXISTS cartao (
     id_cartao INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
+    vencimento_fatura INTEGER NOT NULL,
     ultimos_digitos TEXT NOT NULL,
     validade TEXT NOT NULL
 );

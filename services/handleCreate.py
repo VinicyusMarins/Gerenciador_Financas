@@ -6,14 +6,13 @@ def sql_path(nome_arquivo:str):
 def cadastrarCartao():
     dadosCartao = {
         "nome": "",
+        "vencimento_fatura": "",
         "ultimos_digitos": "",
         "validade": ""
     }
 
     for chave, valor in dadosCartao.items():
         dadosCartao[chave] = valid_input(f"Insira o {chave} > ", str, False)
-
-    print(dadosCartao)
 
     execSQL(sql_path("createCartao"), dadosCartao)
 
