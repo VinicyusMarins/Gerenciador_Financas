@@ -1,7 +1,5 @@
-from services.handleDatabase import *
-from services.validation import *
+from services import *
 from interface import *
-from services.util import *
 
 initDatabase()
 historico = ["home"]
@@ -11,7 +9,8 @@ TELAS = {
     "menuCadastrar": menuCadastrar,
     "cartao": MenuCadastroCartao,
     "compra": menuCadastroCompra,
-    "despesa_fixa": menuCadastroDespesa
+    "despesa_fixa": menuCadastroDespesa,
+    "visualizar": menuVisualizar 
 }
 
 def rodarApp():
