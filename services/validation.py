@@ -23,10 +23,13 @@ def select_opc(inicio: int, fim: int):
     while True:
         opc = input("Insira uma opção > ")
         try:
-            opc = int(opc)
-            if inicio <= opc <= fim:
-                return opc
+            if not opc.strip():
+                print("[ERRO] Campo vazio")
             else:
-                print("[ERRO] Insira uma opção valida")
+                opc = int(opc)
+                if inicio <= opc <= fim:
+                    return opc
+                else:
+                    print("[ERRO] Insira uma opção valida")
         except TypeError:
             print("[ERRO] valor inserido invalido")
