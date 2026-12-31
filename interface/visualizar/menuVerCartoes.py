@@ -1,4 +1,4 @@
-from services import menu, pausar
+from services import menu,ver_cartoes, pausar
 
 titulo = "Cartões cadastrados"
 descricao = ""
@@ -6,7 +6,7 @@ descricao = ""
 def menuVerCartoes():
     menu(titulo, descricao)
     #adicionar função ver cartoes do handleConsult
-
+    ver_cartoes()
     pausar()
 
     return "inicio"

@@ -41,3 +41,12 @@ def createTables():
     conn.executescript(comandos_sql)
     conn.commit()
     conn.close()
+
+def consultTable(sql_path:str):
+    conn = sqlite3.connect(banco)
+    cursor = conn.cursor()
+
+    with open(sql_path, "r", encoding="utf-8") as sql:
+        cursor.execute(sql)
+
+    return [dict(linha) for linha in cursor.fetchall()]

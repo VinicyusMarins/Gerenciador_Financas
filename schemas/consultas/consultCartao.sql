@@ -1,0 +1,1 @@
+SELECT (id_cartao, nome, vencimento_fatura, ultimos_digitos, validade) FROM cartao ORDER BY id_cartao;
