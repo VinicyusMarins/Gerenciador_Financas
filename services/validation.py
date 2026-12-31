@@ -5,12 +5,12 @@ def valid_input(s:str, tipo:type, negativo_vazio:bool): #Função geral de valid
         if tipo is int or tipo is float:
             try:
                 result = tipo(entrada.replace(",", "."))
-                if result < 0 and negativo_vazio == False:
+                if result <= 0 and negativo_vazio == False:
                     print("[ERRO] Insira um valor positivo")
                 else:
                     break
             except ValueError:
-                print("[ERRO] Insira um valor inteiro valido")
+                print("[ERRO] Insira um valor valido")
         elif tipo is str: # validação de string
             if not entrada.strip() and negativo_vazio == False:
                 print("[ERRO] Campo obrigatorio vazio")
@@ -20,9 +20,13 @@ def valid_input(s:str, tipo:type, negativo_vazio:bool): #Função geral de valid
     return result
 
 def select_opc(inicio: int, fim: int):
-    while True: # limitador do input para 1 a 5
-        opc = valid_input("Insira uma opção > ", int, False)
-        if inicio <= opc <= fim:
-            return opc
-        else:
-            print("[ERRO] Insira uma opção valida!")
+    while True:
+        opc = input("Insira uma opção > ")
+        try:
+            opc = int(opc)
+            if inicio <= opc <= fim:
+                return opc
+            else:
+                print("[ERRO] Insira uma opção valida")
+        except TypeError:
+            print("[ERRO] valor inserido invalido")
